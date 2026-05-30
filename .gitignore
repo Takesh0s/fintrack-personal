@@ -8,14 +8,21 @@ Thumbs.db
 *.swp
 *.swo
 
-# Node (if dev tools are added later)
+# Node
 node_modules/
 npm-debug.log*
+yarn-error.log*
+
+# Vite build output
+dist/
 
 # Vercel
 .vercel/
 
-# Environment / secrets (never commit real keys)
+# Environment / secrets — NEVER commit real keys
 .env
 .env.local
-.env.production
+.env.*.local
+
+#Supabase Credentials
+/supabase/Confidential-credential.txt

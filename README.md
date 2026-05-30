@@ -1,30 +1,31 @@
 # FinTrack Personal
 
-> A lightweight, multi-profile personal finance tracker built with vanilla JavaScript and Supabase.  
-> Designed for real-world daily use: log expenses by payment method, track monthly budgets, and stay in the green.
+> Lightweight multi-profile personal finance tracker built with **Vite** and **Supabase**.  
+> Log expenses by payment method, track monthly budgets, and stay in the green.
 
 ---
 
 ## ✨ Features
 
-- **Multi-profile support** — each profile has isolated data (ideal for family members sharing the same device)
+- **Multi-profile support** — each account has isolated data (RLS enforced at DB level)
 - **Custom payment methods** — add credit cards, debit, Pix, cash, or anything else
-- **Monthly budget control** — visual traffic-light system (green / yellow / red) based on your spending
-- **Cross-device sync** — powered by Supabase (PostgreSQL), works on mobile and desktop simultaneously
-- **PWA-ready** — installable on Android and iOS directly from the browser, no app store required
-- **Offline-friendly** — Service Worker caches static assets for faster loads
+- **Monthly budget control** — traffic-light system (🟢 / 🟡 / 🔴) based on spending percentage
+- **Cross-device sync** — powered by Supabase (PostgreSQL) — works on mobile and desktop simultaneously
+- **PWA-ready** — installable on Android (Chrome) and iOS (Safari) with no app store required
+- **Secure credentials** — Supabase keys are injected via environment variables at build time (never hardcoded)
 
 ---
 
 ## 🛠 Tech Stack
 
-| Layer       | Technology                        |
-|-------------|-----------------------------------|
-| Frontend    | HTML5, CSS3, Vanilla JavaScript   |
-| Database    | Supabase (PostgreSQL)             |
-| Auth/State  | Supabase Auth (email/password)    |
-| Hosting     | Vercel                            |
-| PWA         | Web App Manifest + Service Worker |
+| Layer       | Technology                          |
+|-------------|-------------------------------------|
+| Bundler     | Vite 6                              |
+| Frontend    | HTML5, CSS3, Vanilla JavaScript     |
+| Database    | Supabase (PostgreSQL + RLS)         |
+| Auth        | Supabase Auth (email/password)      |
+| Hosting     | Vercel (static output from `dist/`) |
+| PWA         | Web App Manifest + Service Worker   |
 
 ---
 
@@ -33,68 +34,76 @@
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/fintrack-personal.git
+git clone https://github.com/Takesh0s/fintrack-personal.git
 cd fintrack-personal
 ```
 
-### 2. Create a Supabase project
+### 2. Install dependencies
 
-1. Go to [supabase.com](https://supabase.com) and create a free account
-2. Click **New Project** and fill in the details
-3. After the project is ready, go to **Settings → API**
-4. Copy your **Project URL** and **anon public key**
-
-### 3. Run the SQL schema
-
-In your Supabase project, go to **SQL Editor** and run the contents of [`supabase/schema.sql`](./supabase/schema.sql).
-
-### 4. Configure environment variables
-
-Open `js/config.js` and replace the placeholders:
-
-```js
-export const SUPABASE_URL = 'https://your-project-id.supabase.co';
-export const SUPABASE_ANON_KEY = 'your-anon-key-here';
+```bash
+npm install
 ```
 
-### 5. Deploy to Vercel
+### 3. Configure environment variables
 
-1. Push your code to a GitHub repository
-2. Go to [vercel.com](https://vercel.com) and import the repository
-3. No build step needed — Vercel will serve static files automatically
-4. Done! Your app is live.
+```bash
+cp .env.example .env.local
+```
+
+Open `.env.local` and fill in your Supabase credentials:
+
+```env
+VITE_SUPABASE_URL=https://your-project-id.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+> **Where to find these values:** Supabase dashboard → Settings → API
+
+### 4. Run the database schema
+
+In your Supabase project, go to **SQL Editor** and run [`supabase/schema.sql`](./supabase/schema.sql).
+
+### 5. Start the dev server
+
+```bash
+npm run dev
+```
+
+App will open at `http://localhost:3000`.
+
+### 6. Build for production
+
+```bash
+npm run build
+```
+
+Output goes to `dist/` — ready to deploy.
 
 ---
 
-## 🗄 Database Schema
+## ☁️ Deploying to Vercel
 
-```
-profiles
-  id (uuid, FK → auth.users)
-  display_name (text)
-  monthly_budget (numeric)
-  created_at (timestamptz)
+1. Push the repository to GitHub
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import the repo
+3. In **Settings → Environment Variables**, add:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+4. Vercel will auto-detect Vite and run `npm run build` — deploy in ~1 minute
 
-payment_methods
-  id (uuid)
-  profile_id (uuid, FK → profiles)
-  name (text)              -- e.g. "Nubank", "Inter", "Pix"
-  type (text)              -- credit | debit | pix | cash | other
-  monthly_limit (numeric)  -- optional per-method limit
-  color (text)             -- hex color for UI
-  is_active (boolean)
-  created_at (timestamptz)
+---
 
-transactions
-  id (uuid)
-  profile_id (uuid, FK → profiles)
-  payment_method_id (uuid, FK → payment_methods)
-  description (text)
-  amount (numeric)
-  category (text)
-  date (date)
-  created_at (timestamptz)
-```
+## 🔒 Security Model
+
+- **Row Level Security (RLS)** — all tables have policies that restrict each user to their own rows, enforced at the PostgreSQL level
+- **Environment variables** — Supabase credentials are injected at build time via `import.meta.env`; `.env.local` is git-ignored and never committed
+- **anon key safety** — the Supabase `anon` key is safe to include in client-side builds; it only allows operations permitted by RLS policies
+
+---
+
+## 📱 Installing as a PWA
+
+**Android (Chrome):** menu ⋮ → *Add to Home Screen*  
+**iOS (Safari):** share icon → *Add to Home Screen*
 
 ---
 
@@ -102,47 +111,33 @@ transactions
 
 ```
 fintrack-personal/
-├── index.html              # Login / profile selection
-├── dashboard.html          # Monthly overview & budget status
-├── transactions.html       # Log and list expenses
-├── settings.html           # Payment methods, budget, profile
-├── css/
-│   ├── main.css            # Global styles, variables, reset
-│   └── components.css      # Reusable UI components
-├── js/
-│   ├── config.js           # Supabase credentials (git-ignored in production)
-│   ├── supabase-client.js  # Supabase client initialization
-│   ├── auth.js             # Authentication & session management
-│   ├── dashboard.js        # Dashboard logic & budget calculations
-│   ├── transactions.js     # Transaction CRUD operations
-│   └── settings.js         # Settings & payment method management
+├── src/
+│   ├── index.html              # Login page
+│   ├── dashboard.html          # Monthly overview & budget status
+│   ├── transactions.html       # Log and list expenses
+│   ├── settings.html           # Profile & payment method settings
+│   ├── css/
+│   │   ├── main.css            # Global styles, design tokens, reset
+│   │   └── components.css      # Page-specific UI components
+│   └── js/
+│       ├── config.js           # App config + env variable access
+│       ├── supabase-client.js  # Supabase singleton (npm package)
+│       ├── auth.js             # Auth & session management
+│       ├── dashboard.js        # Budget calculations & chart rendering
+│       ├── transactions.js     # Expense CRUD with filtering
+│       └── settings.js         # Profile & payment method management
+├── public/
+│   ├── manifest.json           # PWA manifest
+│   ├── sw.js                   # Service Worker (stale-while-revalidate)
+│   └── icons/                  # PWA icons (192×192 and 512×512)
 ├── supabase/
-│   └── schema.sql          # Full database schema with RLS policies
-├── manifest.json           # PWA manifest
-├── sw.js                   # Service Worker for PWA caching
+│   └── schema.sql              # Full DB schema with RLS policies & triggers
+├── .env.example                # Environment variable template (committed)
+├── .gitignore
+├── vite.config.js              # Multi-page Vite configuration
+├── package.json
 └── README.md
 ```
-
----
-
-## 🔒 Security
-
-- All database access is protected by **Row Level Security (RLS)** policies in Supabase
-- Each user can only read and write their own data — enforced at the database level
-- No sensitive credentials are stored in the browser beyond the Supabase anon key (which is safe to expose)
-
----
-
-## 📱 Installing as a PWA
-
-### Android (Chrome)
-1. Open the app URL in Chrome
-2. Tap the menu (⋮) → **Add to Home Screen**
-3. The app installs like a native app
-
-### iOS (Safari)
-1. Open the app URL in Safari
-2. Tap the share icon → **Add to Home Screen**
 
 ---
 

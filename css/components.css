@@ -1,0 +1,352 @@
+/* =============================================================================
+   components.css — FinTrack Personal
+   Page-specific UI components: budget bar, transaction rows, method cards, etc.
+   ============================================================================= */
+
+/* ─── Auth page (index.html) ─────────────────────────────────────────────────── */
+.auth-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 2rem 1rem;
+}
+
+.auth-logo {
+    font-size: 2rem;
+    margin-bottom: .5rem;
+}
+
+.auth-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+
+.auth-subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+    font-size: .95rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: .5rem;
+    text-align: center;
+    font-size: .875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    transition: all var(--transition);
+    cursor: pointer;
+    background: transparent;
+}
+
+.auth-tab.active {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+.auth-panel { display: none; }
+.auth-panel.active { display: block; }
+
+.auth-error {
+    background: var(--color-red-bg);
+    color: var(--color-red);
+    border-radius: var(--radius-sm);
+    padding: .6rem .85rem;
+    font-size: .85rem;
+    margin-bottom: 1rem;
+    display: none;
+}
+
+.auth-error.visible { display: block; }
+
+/* ─── Page header ─────────────────────────────────────────────────────────────── */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1rem .5rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.page-header h1 { font-size: 1.3rem; }
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    transition: background var(--transition);
+    cursor: pointer;
+}
+
+.btn-icon:hover { background: var(--color-bg); }
+
+/* ─── Budget status card ──────────────────────────────────────────────────────── */
+.budget-hero {
+    text-align: center;
+    padding: 1.5rem 1.25rem 1.25rem;
+}
+
+.budget-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1;
+    margin-bottom: .25rem;
+}
+
+.budget-label {
+    font-size: .85rem;
+    color: var(--color-text-muted);
+    margin-bottom: .75rem;
+}
+
+.budget-status-badge {
+    display: inline-block;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.budget-bar-track {
+    height: 10px;
+    background: var(--color-border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: .5rem;
+}
+
+.budget-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+.budget-bar-fill.status-green  { background: var(--color-green); }
+.budget-bar-fill.status-yellow { background: var(--color-yellow); }
+.budget-bar-fill.status-red    { background: var(--color-red); }
+
+.budget-sub {
+    font-size: .82rem;
+    color: var(--color-text-muted);
+}
+
+/* ─── Method breakdown ────────────────────────────────────────────────────────── */
+.method-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.method-row:last-child { border-bottom: none; }
+
+.method-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.method-name {
+    flex: 1;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.method-amount {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+/* ─── Transaction rows ────────────────────────────────────────────────────────── */
+.transaction-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.transaction-row:last-child { border-bottom: none; }
+
+.tx-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tx-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.tx-desc {
+    display: block;
+    font-size: .9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tx-meta {
+    display: block;
+    font-size: .75rem;
+    color: var(--color-text-muted);
+    margin-top: .1rem;
+}
+
+.tx-right {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-shrink: 0;
+}
+
+.tx-amount {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--color-red);
+}
+
+.btn-delete {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: transparent;
+    font-size: .75rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.btn-delete:hover { background: var(--color-red-bg); color: var(--color-red); border-color: var(--color-red); }
+
+.tx-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .8rem;
+    color: var(--color-text-muted);
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: .25rem;
+}
+
+.tx-list-header strong { color: var(--color-text); font-size: .9rem; }
+
+/* ─── Category chart legend ───────────────────────────────────────────────────── */
+.chart-wrapper {
+    position: relative;
+    height: 200px;
+    margin-bottom: .75rem;
+}
+
+#category-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .75rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .75rem;
+    color: var(--color-text-secondary);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ─── Payment method cards (settings) ────────────────────────────────────────── */
+.method-card {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: .6rem;
+    transition: opacity var(--transition);
+}
+
+.method-inactive { opacity: .5; }
+
+.method-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.method-info strong {
+    display: block;
+    font-size: .9rem;
+}
+
+.method-info span {
+    font-size: .78rem;
+    color: var(--color-text-muted);
+}
+
+.method-actions { display: flex; gap: .4rem; }
+
+/* ─── Filter bar ──────────────────────────────────────────────────────────────── */
+.filter-bar {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1rem;
+}
+
+.filter-bar select { flex: 1; }
+
+/* ─── Section divider ─────────────────────────────────────────────────────────── */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+}
+
+.section-header h2 { font-size: 1rem; }
+
+.section-link {
+    font-size: .8rem;
+    color: var(--color-primary);
+    font-weight: 500;
+}
